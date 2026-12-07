@@ -32,5 +32,7 @@ include 'header.php';
 
 </main>
 
-</body>
-</html>
+<?php
+// Henter footeren ind. Den lukker også </body> og </html>
+include 'footer.php';
+?>
