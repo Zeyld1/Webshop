@@ -300,10 +300,11 @@ main {
     font-size: 2rem;
 }
 
-/* Gridet med produktkort: 4 kort pr. række på computer */
+/* Gridet med produktkort: 3 kort pr. række på computer.
+   repeat(3, 1fr) = 3 kolonner, der hver får lige meget af pladsen (1fr = 1 del) */
 .produkt-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
     padding-bottom: 64px;
 }
