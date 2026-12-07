@@ -1,18 +1,13 @@
 <!DOCTYPE html>
-<!-- Fortæller browseren, at siden er skrevet i HTML5 -->
 <html lang="da">
-<!-- lang="da" fortæller browsere og skærmlæsere, at siden er på dansk -->
 <head>
-    <!-- UTF-8 gør, at danske bogstaver som æ, ø og å vises rigtigt -->
     <meta charset="UTF-8">
 
-    <!-- Gør siden pæn på mobil: bredden følger skærmen, og der zoomes ikke ud -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Teksten, der står på fanen i browseren -->
     <title>GearShop</title>
 
-    <!-- Henter designet (farver, layout osv.) fra filen style.css -->
+    <!-- Henter designet fra filen style.css -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,20 +15,17 @@
     <!-- ===== HEADER: toppen af siden, som er ens på alle sider ===== -->
     <header class="header">
 
-        <!-- Logoet er et link til forsiden.
              "Shop" står i et <span>, så vi senere kan give det en anden farve med CSS -->
         <a class="logo" href="index.php">Gear<span>Shop</span></a>
 
-        <!-- Burgermenu-knap (de 3 streger), som skal bruges på mobil.
-             Den gør ikke noget endnu – det kommer senere med JavaScript.
-             aria-label forklarer skærmlæsere, hvad knappen er til -->
+        <!-- Burgermenu-knap, som skal bruges på mobil-->
         <button class="burger" type="button" aria-label="Åbn menu">
             <span></span>
             <span></span>
             <span></span>
         </button>
 
-        <!-- ===== NAVIGATION: links til shoppens hovedsider ===== -->
+        <!--  NAVIGATION: links til shoppens hovedsider  -->
         <nav class="menu">
             <ul>
                 <li><a href="produkter.php">Produkter</a></li>
