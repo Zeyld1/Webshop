@@ -9,6 +9,9 @@
     <title>GearShop</title>
 
     <!-- Henter designet fra filen style.css -->
+    <!-- Henter skrifttypen Inter fra Google Fonts (normal, halvfed og fed) -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -68,3 +71,6 @@
         </div>
 
     </header>
+
+    <!-- JavaScript til burgermenuen. defer = køres først, når hele siden er indlæst -->
+    <script src="menu.js" defer></script>
