@@ -6,7 +6,16 @@
 
 /* ===== HEADER & MENU =====
    Header, navigation, footer og sidens overordnede layout. */
-
+/* Ikonerne tegnes som streger i samme farve som teksten */
+.ikon {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
 
 /* ===== PRODUKTKORT =====
    Visning af produkter: kort i oversigten, billeder, pris,
