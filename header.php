@@ -33,7 +33,7 @@
         <nav class="menu">
             <ul>
                 <li><a href="produkter.php">Produkter</a></li>
-                <li><a href="produkter.php">Kategorier</a></li>
+                <li><a href="kategorier.php">Kategorier</a></li>
                 <li><a href="produkter.php?tilbud=1">Tilbud</a></li>
             </ul>
         </nav>
