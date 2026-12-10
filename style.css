@@ -300,6 +300,13 @@ main {
     font-size: 2rem;
 }
 
+/* Den korte tekst under overskriften på tilbudssiden.
+   Minus-margin trækker den tættere på overskriften */
+.side-tekst {
+    margin: -16px 0 24px;
+    color: var(--tekst-svag);
+}
+
 /* Gridet med produktkort: 3 kort pr. række på computer.
    repeat(3, 1fr) = 3 kolonner, der hver får lige meget af pladsen (1fr = 1 del) */
 .produkt-grid {
@@ -333,7 +340,7 @@ main {
     object-fit: contain;         /* hele billedet vises, uden at blive strakt */
 }
 
-/* Lille "Tilbud"-mærke i øverste venstre hjørne af billedet */
+/* Lille mærke med rabatten, fx "−18 %", i øverste venstre hjørne af billedet */
 .tilbud-maerke {
     position: absolute;
     top: 12px;
@@ -406,6 +413,13 @@ main {
 .foer-pris {
     color: var(--tekst-svag);
     font-size: 0.9rem;
+}
+
+/* Linjen "Du sparer 200 kr." under prisen */
+.spar {
+    color: var(--accent);
+    font-size: 0.95rem;
+    font-weight: 600;
 }
 
 /* Knapperne i kortet bruger .knap og .knap-sekundaer fra BASE.
