@@ -266,9 +266,13 @@ include 'header.php';
                                 <p class="spar">Du sparer <?= number_format($spar, 0, ',', '.') ?> kr.</p>
                             <?php endif; ?>
 
-                            <!-- Knappen afhænger af lageret. Knapperne virker ikke endnu -->
                             <?php if ($paaLager): ?>
-                                <button class="knap" type="button">Læg i kurv</button>
+                                <form method="post" action="kurv.php" class="laeg-i-kurv-form">
+                                    <input type="hidden" name="handling" value="laeg_i_kurv">
+                                    <input type="hidden" name="produkt_id" value="<?= (int) $p['produkt_id'] ?>">
+                                    <input type="number" name="antal" value="1" min="1" max="<?= (int) $p['lagerantal'] ?>" aria-label="Antal" class="kurv-antal-input">
+                                    <button class="knap" type="submit">Læg i kurv</button>
+                                </form>
                             <?php else: ?>
                                 <button class="knap knap-sekundaer" type="button">Giv mig besked</button>
                             <?php endif; ?>
