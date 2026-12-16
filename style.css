@@ -322,7 +322,13 @@ main {
     flex-direction: column;
     overflow: hidden;            /* billedets hjørner følger kortets runde hjørner */
     background: var(--flade);
+    border: 1px solid rgba(255, 255, 255, 0.15);   /* svag hvid ramme (15 % synlig) */
     border-radius: 12px;
+}
+
+/* Rammen bliver blå, når musen er over kortet */
+.produkt:hover {
+    border-color: var(--accent);
 }
 
 /* Billedet står øverst på en mørk baggrund.
