@@ -447,6 +447,134 @@ main {
 }
 
 
+/* ===== FILTRE =====
+   Filterboksen i venstre side af produkter.php. */
+
+/* To kolonner: filtre på 260px og produkterne i resten (1fr).
+   align-items: start gør, at filterboksen ikke strækkes lige så høj som produkterne */
+.produkt-side {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.filtre {
+    padding: 20px;
+    background: var(--flade);
+    border-radius: 12px;
+}
+
+/* Overskriften "Filtre" til venstre og "Nulstil" til højre */
+.filtre-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.filtre-top h2 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.filtre-top a {
+    color: var(--accent);
+    font-size: 0.9rem;
+}
+
+/* Hver gruppe (fieldset) får en streg over sig. Browserens egen kant fjernes */
+.filtre fieldset {
+    margin: 16px 0 0;
+    padding: 16px 0 0;
+    border: 0;
+    border-top: 1px solid var(--baggrund);
+}
+
+/* Gruppens titel, fx "Kategorier" */
+.filtre legend {
+    float: left;                 /* gør, at legend opfører sig som en almindelig overskrift */
+    width: 100%;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+/* Én linje pr. valg: checkbox, tekst og antal.
+   clear: both gør, at linjen starter under overskriften i stedet for ved siden af den */
+.filtre label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0;
+    clear: both;
+    cursor: pointer;
+}
+
+/* Checkboxene får accentfarven, når de er afkrydset */
+.filtre input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--accent);
+}
+
+/* Antallet i parentes skubbes helt til højre med margin-left: auto */
+.filter-antal {
+    margin-left: auto;
+    color: var(--tekst-svag);
+    font-size: 0.9rem;
+}
+
+/* "Fra" og "Til" ved siden af hinanden, med teksten over feltet */
+.pris-felter {
+    display: flex;
+    gap: 12px;
+    clear: both;
+}
+
+.pris-felter label {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    color: var(--tekst-svag);
+    font-size: 0.9rem;
+}
+
+.pris-felter input {
+    width: 100%;
+    padding: 8px;
+    background: var(--baggrund);
+    border: 1px solid var(--baggrund);
+    border-radius: 8px;
+    color: var(--tekst);
+    font: inherit;
+}
+
+/* "Vis produkter"-knappen fylder hele bredden */
+.filtre .knap {
+    width: 100%;
+    margin-top: 20px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Besked når ingen produkter passer til filtrene */
+.ingen-produkter {
+    margin: 0;
+    padding: 24px;
+    background: var(--flade);
+    border-radius: 12px;
+    color: var(--tekst-svag);
+}
+
+/* Mobil (under 768px): filtrene står over produkterne i stedet for ved siden af */
+@media (max-width: 767px) {
+    .produkt-side {
+        grid-template-columns: 1fr;
+    }
+}
+
+
 /* ===== KURV & CHECKOUT =====
    Indkøbskurv, antal, totalpris, betalingsformular
    og ordrebekræftelse. */
