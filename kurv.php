@@ -72,4 +72,3 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     header('Location: kurv.php');
     exit;
 }
-```[cite: 2]
