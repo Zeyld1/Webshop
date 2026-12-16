@@ -22,7 +22,7 @@
             <h2>Information</h2>
             <ul>
                 <li><a href="Handelsbetingelser.php">Handelsbetingelser</a></li>
-                <li><a href="privatlivspolitik.php">Privatlivspolitik</a></li>
+                <li><a href="Privatlivspolitik.php">Privatlivspolitik</a></li>
             </ul>
         </div>
 
