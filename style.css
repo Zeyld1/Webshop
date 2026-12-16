@@ -549,15 +549,6 @@ main {
     font: inherit;
 }
 
-/* "Vis produkter"-knappen fylder hele bredden */
-.filtre .knap {
-    width: 100%;
-    margin-top: 20px;
-    font: inherit;
-    font-weight: 600;
-    cursor: pointer;
-}
-
 /* Besked når ingen produkter passer til filtrene */
 .ingen-produkter {
     margin: 0;

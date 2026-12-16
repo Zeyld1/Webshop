@@ -138,18 +138,18 @@ include 'header.php';
                 <a href="produkter.php">Nulstil</a>
             </div>
 
-            <!-- method="get" sætter valgene i adressen, fx produkter.php?maerke[]=Razer&lager=1 -->
-            <form method="get" action="produkter.php">
+            <!-- method="get" sætter valgene i adressen, fx produkter.php?maerke[]=Razer&lager=1.
+                 onchange: når et felt i formen ændres, sendes formen med det samme.
+                 Det virker for alle felter, fordi ændringen "bobler" op fra feltet til formen -->
+            <form method="get" action="produkter.php" onchange="this.submit()">
 
                 <fieldset>
                     <legend>Kategorier</legend>
                     <?php foreach ($kategorier as $k): ?>
                         <label>
                             <!-- name="kategori[]": [] gør, at PHP får alle afkrydsede som en liste.
-                                 in_array tjekker, om kategorien var valgt, så den forbliver afkrydset.
-                                 onchange: når man klikker, sendes formen med det samme (som at trykke "Vis produkter") -->
+                                 in_array tjekker, om kategorien var valgt, så den forbliver afkrydset -->
                             <input type="checkbox" name="kategori[]" value="<?= $k['kategori_id'] ?>"
-                                onchange="this.form.submit()"
                                 <?= in_array($k['kategori_id'], $valgteKategorier) ? 'checked' : '' ?>>
                             <?= htmlspecialchars($k['navn']) ?>
                             <span class="filter-antal">(<?= $k['antal'] ?>)</span>
@@ -172,7 +172,8 @@ include 'header.php';
                 <fieldset>
                     <legend>Pris</legend>
                     <div class="pris-felter">
-                        <!-- value="..." viser den pris, brugeren skrev sidst -->
+                        <!-- value="..." viser den pris, brugeren skrev sidst.
+                             Prisen sendes, når man trykker Enter eller klikker væk fra feltet -->
                         <label>Fra
                             <input type="number" name="min" min="0" placeholder="0" value="<?= htmlspecialchars($min) ?>">
                         </label>
@@ -193,8 +194,6 @@ include 'header.php';
                         På lager
                     </label>
                 </fieldset>
-
-                <button class="knap" type="submit">Vis produkter</button>
             </form>
         </aside>
 
