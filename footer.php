@@ -13,16 +13,16 @@
         <div class="footer-kolonne">
             <h2>Kundeservice</h2>
             <ul>
-                <li><a href="#">Kontakt</a></li>
-                <li><a href="#">Levering og retur</a></li>
+                <li><a href="Kontakt.php">Kontakt</a></li>
+                <li><a href="LeveringOgRetur.php">Levering og retur</a></li>
             </ul>
         </div>
 
         <div class="footer-kolonne">
             <h2>Information</h2>
             <ul>
-                <li><a href="#">Handelsbetingelser</a></li>
-                <li><a href="#">Privatlivspolitik</a></li>
+                <li><a href="Handelsbetingelser.php">Handelsbetingelser</a></li>
+                <li><a href="privatpolitik.php">Privatlivspolitik</a></li>
             </ul>
         </div>
 
