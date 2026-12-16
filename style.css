@@ -680,3 +680,187 @@ main {
         grid-template-columns: 1fr; /* Skifter fra 2 kolonner til 1 kolonne på mobil */
     }
 }
+
+/*css
+/* Indkøbskurv (kurv.php) */
+.kurv-side {
+    max-width: 1150px;
+    margin: 36px auto;
+    padding: 0 20px;
+}
+
+.kurv-side h1 {
+    margin-bottom: 24px;
+}
+
+.kurv-tom {
+    background: #1a1f29;
+    border: 1px solid #2d3748;
+    border-radius: 10px;
+    padding: 32px;
+    text-align: center;
+}
+
+.kurv-layout {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.kurv-varer {
+    background: #1a1f29;
+    border: 1px solid #2d3748;
+    border-radius: 10px;
+    padding: 16px;
+    overflow-x: auto;
+}
+
+.kurv-tabel {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.kurv-tabel th,
+.kurv-tabel td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #2d3748;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.kurv-vare-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.kurv-billede {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    background: #ffffff;
+    border-radius: 6px;
+    padding: 4px;
+    flex-shrink: 0;
+}
+
+.kurv-meta {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+.kurv-foerpris {
+    font-size: 0.85rem;
+    text-decoration: line-through;
+    opacity: 0.65;
+}
+
+.kurv-antal-form {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.kurv-antal-input {
+    width: 64px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid #3f4b5e;
+    background: #11151c;
+    color: inherit;
+}
+
+.kurv-handlinger-bund {
+    margin-top: 16px;
+}
+
+.kurv-oversigt {
+    background: #1a1f29;
+    border: 1px solid #2d3748;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.kurv-oversigt h2,
+.kurv-oversigt h3 {
+    margin-top: 0;
+    margin-bottom: 14px;
+}
+
+.kurv-linje {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+.kurv-total {
+    border-top: 1px solid #2d3748;
+    padding-top: 12px;
+    margin-top: 12px;
+    margin-bottom: 20px;
+    font-size: 1.15rem;
+    font-weight: bold;
+}
+
+.kurv-bestil-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.kurv-bestil-form label {
+    font-size: 0.9rem;
+    margin-top: 4px;
+}
+
+.kurv-bestil-form input {
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #3f4b5e;
+    background: #11151c;
+    color: inherit;
+}
+
+.kurv-btn {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: none;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.kurv-btn-primaer {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.kurv-btn-primaer:hover {
+    background: #1d4ed8;
+}
+
+.kurv-btn-sekundaer {
+    background: #2b3548;
+    color: #ffffff;
+}
+
+.kurv-btn-slet {
+    background: #7f1d1d;
+    color: #ffffff;
+}
+
+.kurv-btn-fuld {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    text-align: center;
+}
+
+@media (max-width: 850px) {
+    .kurv-layout {
+        grid-template-columns: 1fr;
+    }
+}
