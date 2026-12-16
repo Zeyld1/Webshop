@@ -72,7 +72,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     header('Location: kurv.php');
     exit;
 }
-<?php
 // --- TRIN 3: Hent varer fra databasen og beregn priser, rabat og fragt ---
 $kurvVarer    = [];
 $subtotal     = 0.0;
