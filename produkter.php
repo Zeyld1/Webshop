@@ -146,8 +146,10 @@ include 'header.php';
                     <?php foreach ($kategorier as $k): ?>
                         <label>
                             <!-- name="kategori[]": [] gør, at PHP får alle afkrydsede som en liste.
-                                 in_array tjekker, om kategorien var valgt, så den forbliver afkrydset -->
+                                 in_array tjekker, om kategorien var valgt, så den forbliver afkrydset.
+                                 onchange: når man klikker, sendes formen med det samme (som at trykke "Vis produkter") -->
                             <input type="checkbox" name="kategori[]" value="<?= $k['kategori_id'] ?>"
+                                onchange="this.form.submit()"
                                 <?= in_array($k['kategori_id'], $valgteKategorier) ? 'checked' : '' ?>>
                             <?= htmlspecialchars($k['navn']) ?>
                             <span class="filter-antal">(<?= $k['antal'] ?>)</span>
