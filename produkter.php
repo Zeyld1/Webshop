@@ -242,6 +242,7 @@ include 'header.php';
                             <p class="produkt-maerke"><?= htmlspecialchars($p['maerke']) ?></p>
 
                             <h2 class="produkt-navn"><?= htmlspecialchars($p['navn']) ?></h2>
+                            <a href="vare.php?id=<?= (int) $p['produkt_id'] ?>">Se mere om varen</a>
 
                             <!-- Lagerstatus: forskellig tekst og klasse afhængigt af lageret -->
                             <?php if ($paaLager): ?>
