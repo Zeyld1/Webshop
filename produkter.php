@@ -227,10 +227,7 @@ include 'header.php';
                     <article class="produkt">
 
     <div class="produkt-billede">
-        <a href="visprodukt.php?id=<?= (int) $p['produkt_id'] ?>">
-            <img src="<?= htmlspecialchars($p['billede_sti']) ?>" alt="<?= htmlspecialchars($p['navn']) ?>">
-        </a>
-
+        <img src="<?= htmlspecialchars($p['billede_sti']) ?>" alt="<?= htmlspecialchars($p['navn']) ?>">
         <?php if ($erTilbud): ?>
             <span class="tilbud-maerke">−<?= $procent ?> %</span>
         <?php endif; ?>
@@ -240,7 +237,7 @@ include 'header.php';
         <p class="produkt-maerke"><?= htmlspecialchars($p['maerke']) ?></p>
 
         <h2 class="produkt-navn">
-            <a href="visprodukt.php?id=<?= (int) $p['produkt_id'] ?>">
+            <a href="visprodukt.php?id=<?= (int) $p['produkt_id'] ?>" class="produkt-link">
                 <?= htmlspecialchars($p['navn']) ?>
             </a>
         </h2>
