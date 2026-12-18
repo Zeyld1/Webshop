@@ -72,7 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     header('Location: kurv.php');
     exit;
 }
-// --- TRIN 3: Hent varer fra databasen og beregn priser, rabat og fragt ---
+// Henter varer fra databasen og beregn priser, rabat og fragt
 $kurvVarer    = [];
 $subtotal     = 0.0;
 $totalVaegtGr = 0;
@@ -104,7 +104,7 @@ if (!empty($_SESSION['kurv'])) {
             $_SESSION['kurv'][$id] = $antal;
         }
 
-        // Brug rabat_pris hvis den findes og er højere end 0, ellers normal pris
+        // Bruger rabat_pris hvis den findes og er højere end 0, ellers normal pris
         $harTilbud  = ($vare['rabat_pris'] !== null && (float) $vare['rabat_pris'] > 0 && (float) $vare['rabat_pris'] < (float) $vare['pris']);
         $stykPris   = $harTilbud ? (float) $vare['rabat_pris'] : (float) $vare['pris'];
         $linjePris  = $stykPris * $antal;
