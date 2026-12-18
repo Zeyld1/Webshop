@@ -226,59 +226,59 @@ include 'header.php';
 
                     <article class="produkt">
 
-                        <!-- Billedet øverst på en mørk baggrund.
-                             htmlspecialchars() gør tekst fra databasen sikker at vise i HTML -->
-                        <div class="produkt-billede">
-                            <img src="<?= htmlspecialchars($p['billede_sti']) ?>" alt="<?= htmlspecialchars($p['navn']) ?>">
+    <div class="produkt-billede">
+        <a href="visprodukt.php?id=<?= (int) $p['produkt_id'] ?>">
+            <img src="<?= htmlspecialchars($p['billede_sti']) ?>" alt="<?= htmlspecialchars($p['navn']) ?>">
+        </a>
 
-                            <!-- Lille mærke med rabatten i procent, kun hvis varen er på tilbud -->
-                            <?php if ($erTilbud): ?>
-                                <span class="tilbud-maerke">−<?= $procent ?> %</span>
-                            <?php endif; ?>
-                        </div>
+        <?php if ($erTilbud): ?>
+            <span class="tilbud-maerke">−<?= $procent ?> %</span>
+        <?php endif; ?>
+    </div>
 
-                        <div class="produkt-info">
-                            <!-- Mærket står med små versaler over navnet (styres i CSS) -->
-                            <p class="produkt-maerke"><?= htmlspecialchars($p['maerke']) ?></p>
+    <div class="produkt-info">
+        <p class="produkt-maerke"><?= htmlspecialchars($p['maerke']) ?></p>
 
-                            <h2 class="produkt-navn"><?= htmlspecialchars($p['navn']) ?></h2>
+        <h2 class="produkt-navn">
+            <a href="visprodukt.php?id=<?= (int) $p['produkt_id'] ?>">
+                <?= htmlspecialchars($p['navn']) ?>
+            </a>
+        </h2>
 
-                            <!-- Lagerstatus: forskellig tekst og klasse afhængigt af lageret -->
-                            <?php if ($paaLager): ?>
-                                <p class="lager lager-ja">På lager</p>
-                            <?php else: ?>
-                                <p class="lager lager-nej">Ikke på lager</p>
-                            <?php endif; ?>
+        <?php if ($paaLager): ?>
+            <p class="lager lager-ja">På lager</p>
+        <?php else: ?>
+            <p class="lager lager-nej">Ikke på lager</p>
+        <?php endif; ?>
 
-                            <!-- Pris. number_format() laver 1099 om til "1.099" -->
-                            <p class="produkt-pris">
-                                <?php if ($erTilbud): ?>
-                                    <!-- Tilbudsprisen står stort, og den normale pris er gennemstreget (<s>) -->
-                                    <span class="pris"><?= htmlspecialchars(number_format($p['rabat_pris'], 0, ',', '.')) ?> kr.</span>
-                                    <s class="foer-pris"><?= htmlspecialchars(number_format($p['pris'], 0, ',', '.')) ?> kr.</s>
-                                <?php else: ?>
-                                    <span class="pris"><?= htmlspecialchars(number_format($p['pris'], 0, ',', '.')) ?> kr.</span>
-                                <?php endif; ?>
-                            </p>
+        <p class="produkt-pris">
+            <?php if ($erTilbud): ?>
+                <span class="pris"><?= htmlspecialchars(number_format($p['rabat_pris'], 0, ',', '.')) ?> kr.</span>
+                <s class="foer-pris"><?= htmlspecialchars(number_format($p['pris'], 0, ',', '.')) ?> kr.</s>
+            <?php else: ?>
+                <span class="pris"><?= htmlspecialchars(number_format($p['pris'], 0, ',', '.')) ?> kr.</span>
+            <?php endif; ?>
+        </p>
 
-                            <!-- Besparelsen i kroner, kun hvis varen er på tilbud -->
-                            <?php if ($erTilbud): ?>
-                                <p class="spar">Du sparer <?= number_format($spar, 0, ',', '.') ?> kr.</p>
-                            <?php endif; ?>
+        <?php if ($erTilbud): ?>
+            <p class="spar">Du sparer <?= number_format($spar, 0, ',', '.') ?> kr.</p>
+        <?php endif; ?>
 
-                            <?php if ($paaLager): ?>
-                                <form method="post" action="kurv.php" class="laeg-i-kurv-form">
-                                    <input type="hidden" name="handling" value="laeg_i_kurv">
-                                    <input type="hidden" name="produkt_id" value="<?= (int) $p['produkt_id'] ?>">
-                                    <input type="number" name="antal" value="1" min="1" max="<?= (int) $p['lagerantal'] ?>" aria-label="Antal" class="kurv-antal-input">
-                                    <button class="knap" type="submit">Læg i kurv</button>
-                                </form>
-                            <?php else: ?>
-                                <button class="knap knap-sekundaer" type="button">Giv mig besked</button>
-                            <?php endif; ?>
-                        </div>
+        <div class="produkt-bund">
+            <?php if ($paaLager): ?>
+                <form method="post" action="kurv.php" class="laeg-i-kurv-form">
+                    <input type="hidden" name="handling" value="laeg_i_kurv">
+                    <input type="hidden" name="produkt_id" value="<?= (int) $p['produkt_id'] ?>">
+                    <input type="number" name="antal" value="1" min="1" max="<?= (int) $p['lagerantal'] ?>" aria-label="Antal" class="kurv-antal-input">
+                    <button class="knap" type="submit">Læg i kurv</button>
+                </form>
+            <?php else: ?>
+                <button class="knap knap-sekundaer" type="button">Giv mig besked</button>
+            <?php endif; ?>
+        </div>
+    </div>
 
-                    </article>
+</article>
 
                 <?php endforeach; ?>
 
