@@ -223,7 +223,7 @@ include 'header.php';
                         $procent = round($spar / $p['pris'] * 100);
                     }
                     ?>
-                    <a href="vare.php?id=<?= (int) $p['produkt_id'] ?>">
+
                     <article class="produkt">
 
                         <!-- Billedet øverst på en mørk baggrund.
@@ -242,7 +242,7 @@ include 'header.php';
                             <p class="produkt-maerke"><?= htmlspecialchars($p['maerke']) ?></p>
 
                             <h2 class="produkt-navn"><?= htmlspecialchars($p['navn']) ?></h2>
-                            
+
                             <!-- Lagerstatus: forskellig tekst og klasse afhængigt af lageret -->
                             <?php if ($paaLager): ?>
                                 <p class="lager lager-ja">På lager</p>
@@ -279,7 +279,6 @@ include 'header.php';
                         </div>
 
                     </article>
-                            </a>
 
                 <?php endforeach; ?>
 

@@ -14,9 +14,9 @@
 
 /* Bredde og højde regnes med padding og kant indeni.
    Det gør layoutet lettere at styre. */
-* {
-    box-sizing: border-box;
-}
+*, 
+*::before, 
+*::after { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -406,7 +406,6 @@ main {
     display: flex;
     align-items: baseline;
     gap: 8px;
-    margin-top: auto;
     padding-top: 8px;
 }
 
@@ -437,7 +436,24 @@ main {
     font-weight: 600;
     cursor: pointer;
 }
+.produkt-bund {
+    margin-top: auto;
+    padding-top: 8px;
+}
 
+.laeg-i-kurv-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.produkt .kurv-antal-input {
+    width: 64px;
+}
+
+.produkt .knap {
+    margin-top: 0;
+}
 /* Tablet (under 1024px): 2 kort pr. række */
 @media (max-width: 1023px) {
     .produkt-grid {
@@ -681,7 +697,6 @@ main {
     }
 }
 
-/*css
 /* Indkøbskurv (kurv.php) */
 .kurv-side {
     max-width: 1150px;
